@@ -1,0 +1,222 @@
+:root {
+  --bg: #ffffff;
+  --ink: #222222;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* The stage clips to one viewport width but the canvas inside is 2× wide */
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Canvas slides left/right via this transform */
+.stage canvas {
+  display: block;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.stage canvas.shifted {
+  transform: translateX(-100vw);
+}
+
+.stage canvas.shifted-2 {
+  transform: translateX(-200vw);
+}
+
+.block {
+  display: none;
+}
+
+.block:active {
+  cursor: grabbing;
+}
+
+.block--pink   { background: #ff5ec4; }
+.block--orange { background: #b85e00; }
+.block--sand   { background: #c0b490; }
+.block--lavender { background: #bfabcc; }
+.block--lime   { background: #f2ff26; }
+
+.caption {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  display: none;
+}
+
+.throw-label {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #222222;
+  pointer-events: none;
+  z-index: 10;
+  user-select: none;
+  opacity: 0;
+}
+
+/* Sub-pages sit at exactly 100vw to the right inside .stage */
+.subpage {
+  position: absolute;
+  top: 0;
+  left: 100vw;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Pictures page lives one level deeper — at 200vw */
+#page-pictures {
+  left: 200vw;
+}
+
+/* Notpla page also lives at 200vw (same depth layer as pictures) */
+#page-notpla {
+  left: 200vw;
+}
+
+.subpage.shifted {
+  transform: translateX(-100vw);
+  pointer-events: all;
+}
+
+/* Pictures page needs a bigger shift to land at 0 */
+#page-pictures.shifted {
+  transform: translateX(-200vw);
+  pointer-events: none;
+}
+
+/* Notpla page needs the same bigger shift */
+#page-notpla.shifted {
+  transform: translateX(-200vw);
+}
+
+/* Layout: image left, text right, both vertically centred */
+.pictures__content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 40px;
+  width: 70vw;
+}
+
+.pictures__img {
+  width: 38%;
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+}
+
+/* Gallery wrapper — positions arrows over the image on hover */
+.gallery {
+  position: relative;
+  width: 38%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery .pictures__img {
+  width: 100%;
+}
+
+.gallery__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  color: #222222;
+  cursor: pointer;
+  padding: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+  user-select: none;
+  line-height: 1;
+}
+
+.gallery__arrow--prev { left: -28px; }
+.gallery__arrow--next { right: -28px; }
+
+.gallery:hover .gallery__arrow,
+.gallery.gallery--hover .gallery__arrow {
+  opacity: 1;
+}
+
+.pictures__desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #222222;
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+/* ← Home — top left of sub-page */
+.subpage__home {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #222222;
+  user-select: none;
+}
+
+/* Page name — top right of sub-page */
+.subpage__name {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #222222;
+  user-select: none;
+}
+
+.throw-label {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #222222;
+  pointer-events: none;
+  z-index: 10;
+  user-select: none;
+}
